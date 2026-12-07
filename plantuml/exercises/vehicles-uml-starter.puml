@@ -32,14 +32,14 @@ abstract class Vehicle {
 
 class Car {
     + Car(make: String)
-    + maxSpeed()
+    + maxSpeed(): int
     }
 
 class ElectricCar {
     - int batteryLevel
     + ElectricCar(make: String)
-    + maxSpeed()
-    + charge()
+    + maxSpeed(): int
+    + charge(): void
     }
 
 Vehicle     <|-- Car
