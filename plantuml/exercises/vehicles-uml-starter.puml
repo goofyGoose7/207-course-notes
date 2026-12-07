@@ -27,6 +27,7 @@ interface Chargeable {
 '       types.
 abstract class Vehicle {
     # String make
+    + Vehicle(make: String)
     {abstract} + maxSpeed(): int
 }
 
