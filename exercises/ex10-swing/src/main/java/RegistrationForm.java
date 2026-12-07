@@ -1,10 +1,5 @@
-import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import java.awt.*;
+import javax.swing.*;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,13 +27,24 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new GridLayout(3, 1, 0, 8));
+
+    JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    row1.add(new JLabel("First name:"));
+    row1.add(new JTextField(12));
+
+    JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    row2.add(new JLabel("Last name:"));
+    row2.add(new JTextField(12));
+
+    JPanel row3 = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    row3.add(new JButton("Submit"));
+    row3.add(new JButton("Cancel"));
+
+    panel.add(row1);
+    panel.add(row2);
+    panel.add(row3);
+
     return panel;
   }
 
